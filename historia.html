@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora Pombal</title>
+
+    <link rel="icon" type="image/png" href="Picon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset Estrutural */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Efeito de deslizar suave quando se clica em âncoras */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #000000;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Imagem de Fundo (praca.jpg) - SEM BLUR */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('praca.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.9); 
+            z-index: -1;
+        }
+
+        /* HEADER CINZENTO TRANCADO */
+        header {
+            background-color: #d1d5db; 
+            height: 280px; 
+            position: relative; 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #9ca3af; 
+            z-index: 30;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 60px;
+        }
+
+        /* CONTENTOR GLOBAL DOS IDIOMAS (Canto Superior Direito) */
+        .lang-menu-container {
+            position: absolute;
+            top: 48px; 
+            right: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 45;
+        }
+
+        /* Cada botão individual de idioma */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1a1e29;
+            text-decoration: none;
+            padding: 2px 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .lang-switcher:hover {
+            opacity: 0.7;
+        }
+
+        /* Bandeiras redimensionadas mantendo proporção */
+        .lang-flag {
+            width: 22px;
+            height: 15px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+
+        /* Esconder a barra nativa do Google Translate */
+        .skiptranslate, google-src-dir-element {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+
+        /* MARQUEE PRETA - FONTE TREBUCHET MS */
+        .top-marquee-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35px; 
+            background-color: #000000;
+            color: #ffffff;
+            z-index: 50;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 1rem; 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .top-marquee-bar marquee {
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        /* Estilo dos Links Sublinhados na Marquee */
+        .marquee-link {
+            color: #ffffff;
+            text-decoration: underline !important;
+            font-weight: 700;
+        }
+        
+        .marquee-link:hover {
+            color: #ffcc00; 
+        }
+
+        /* Contentor da Temperatura */
+        .logo-container {
+            position: absolute;
+            bottom: 25px; 
+            left: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 40;
+        }
+
+        /* Temperatura - FONTE OUTFIT ORIGINAL */
+        .ipma-weather-text {
+            color: #1f2937; 
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem; 
+            font-weight: 800; 
+            letter-spacing: 0.8px;
+            pointer-events: none;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Contentor Centralizado por cima dos botões */
+        .center-nav-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 45;
+            width: auto;
+            max-width: 1350px;
+        }
+
+        /* Bloco das duas Imagens Centradas */
+        .top-images-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px; 
+            margin-top: 25px; 
+            margin-bottom: 20px; 
+            width: 100%;
+            position: relative;
+        }
+
+        /* MAPA PUXADO MAIS PARA A DIREITA */
+        .mapa-home-link {
+            position: absolute;
+            bottom: 0; 
+            left: 280px; 
+            width: 93px !important;
+            height: 85px !important;
+            text-decoration: none;
+            display: block;
+        }
+
+        .img-mapa-home {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            object-fit: contain !important;
+        }
+
+        /* Tamanhos das Imagens Quadradas Simétricas */
+        .brasao-link, .camara-link {
+            display: block;
+            width: 120px !important;  
+            height: 120px !important;
+            text-decoration: none;
+        }
+
+        .img-brasao, .img-camara {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            object-fit: contain !important;
+        }
+
+        /* Barra de Navegação Azul */
+        .bottom-nav-container {
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            gap: 0; 
+            flex-wrap: nowrap; 
+            width: 100%;
+        }
+
+        /* NOVOS BOTÕES AZUES */
+        .nav-txt-btn {
+            display: block;
+            background-color: #002699; 
+            color: #ffffff; 
+            padding: 16px 24px; 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1rem; 
+            text-transform: uppercase;
+            text-decoration: none !important; 
+            text-align: center;
+            white-space: nowrap;
+            
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+
+            text-shadow: 
+                -1.5px -1.5px 0 #000,  
+                 1.5px -1.5px 0 #000,
+                -1.5px  1.5px 0 #000,
+                 1.5px  1.5px 0 #000,
+                -1.5px  0px    0 #000,
+                 1.5px  0px    0 #000,
+                 0px   -1.5px 0 #000,
+                 0px    1.5px 0 #000;
+
+            border: 1px solid #001a66; 
+            transition: none; 
+        }
+
+        /* Destaque do botão ativo */
+        .nav-txt-btn.active {
+            background-color: #001f80;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Página Branca Centralizada */
+        .content-sheet {
+            max-width: 1350px; 
+            width: 85%;        
+            margin: 0 auto;   
+            background-color: #ffffff; 
+            min-height: 75vh; 
+            padding: 50px 60px 80px 60px; 
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.4); 
+            border-left: 1px solid rgba(0,0,0,0.08);
+            border-right: 1px solid rgba(0,0,0,0.08);
+            z-index: 10;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+        }
+
+        /* Título Principal com Archivo Black */
+        .page-title {
+            align-self: flex-start; 
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: #000000; 
+            margin-bottom: 35px;
+        }
+
+        /* Container do Bloco de Texto Centrado */
+        .history-content {
+            width: 100%;
+            max-width: 950px; 
+            text-align: center; 
+            line-height: 1.8; 
+            font-size: 1.3rem; 
+            color: #000000;    
+        }
+
+        /* Introdução em Destaque */
+        .intro-text {
+            font-size: 1.45rem; 
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        /* Estilo dos Subtítulos Históricos */
+        .history-content h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 800;
+            font-size: 1.80rem; 
+            color: #000000; 
+            margin-top: 45px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            scroll-margin-top: 28vh; 
+        }
+
+        /* Estilo dos Parágrafos */
+        .history-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Bloco Gualdim Pais */
+        .feature-block {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-image {
+            max-width: 260px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Estrutura para Imagens Laterais Fixas */
+        .monarchs-section {
+            position: relative; 
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .monarch-thumb {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 110px;
+            height: auto;
+            object-fit: contain;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            z-index: 5;
+        }
+
+        .dinis-left {
+            left: -60px; 
+        }
+
+        .afonso-right, .marques-right {
+            right: -60px; 
+        }
+
+        .monarchs-text-container {
+            max-width: 700px; 
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Responsividade unificada do cabeçalho e da página */
+        @media (max-width: 1024px) {
+            .top-marquee-bar {
+                position: relative;
+            }
+            .lang-menu-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+            .center-nav-wrapper {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            .bottom-nav-container {
+                background-color: #002699;
+                flex-wrap: wrap;
+            }
+            .nav-txt-btn {
+                font-size: 0.85rem;
+                padding: 10px 15px;
+                width: 50%;
+            }
+            header {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 15px;
+            }
+            .logo-container {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            .top-images-container {
+                gap: 25px;
+                margin-top: 0;
+            }
+            .mapa-home-link {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                width: 73px !important;
+                height: 65px !important;
+                order: -1; 
+            }
+            .brasao-link, .camara-link {
+                width: 90px !important;
+                height: 90px !important;
+            }
+            .content-sheet {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .monarchs-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .monarch-thumb {
+                position: relative !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                transform: none !important;
+                margin: 0 auto;
+            }
+            .monarchs-text-container {
+                max-width: 100%;
+            }
+            .feature-block {
+                flex-direction: column;
+            }
+            .feature-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-marquee-bar">
+            <marquee behavior="scroll" direction="left" scrollamount="12" onmouseover="this.stop();" onmouseout="this.start();">
+                Visite a <a href="https://www.facebook.com/freguesiadepombal/" target="_blank" class="marquee-link">pagina Facebook da Junta de Freguesia</a> e a <a href="https://www.instagram.com/municipiodepombal/" target="_blank" class="marquee-link">pagina Instagram do Municipio de Pombal</a>
+            </marquee>
+        </div>
+
+        <div class="lang-menu-container">
+            <div class="lang-switcher" onclick="mudarIdioma('pt')">
+                <img src="pt.gif" alt="Português" class="lang-flag">
+                <span>Português</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('en')">
+                <img src="en.gif" alt="English" class="lang-flag">
+                <span>English</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('fr')">
+                <img src="fr.gif" alt="Français" class="lang-flag">
+                <span>Français</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('es')">
+                <img src="es.gif" alt="Español" class="lang-flag">
+                <span>Español</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('de')">
+                <img src="de.gif" alt="Deutsch" class="lang-flag">
+                <span>Deutsch</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('it')">
+                <img src="it.gif" alt="Italiano" class="lang-flag">
+                <span>Italiano</span>
+            </div>
+        </div>
+
+        <div class="logo-container">
+            <div class="ipma-weather-text" id="pombalWeather">Pombal, --°C</div>
+        </div>
+
+        <div class="center-nav-wrapper">
+            <div class="top-images-container">
+                <a href="https://www.freguesia-pombal.pt/" target="_blank" class="brasao-link" title="Junta de Freguesia de Pombal">
+                    <img src="j673.png" alt="Brasão de Pombal" class="img-brasao">
+                </a>
+                <a href="https://www.cm-pombal.pt/" target="_blank" class="camara-link" title="Câmara Municipal de Pombal">
+                    <img src="camara344.png" alt="Câmara Municipal de Pombal" class="img-camara">
+                </a>
+
+                <a href="index.html" class="mapa-home-link" title="Voltar à Página Inicial">
+                    <img src="MAPA1.png" alt="Início" class="img-mapa-home">
+                </a>
+            </div>
+            
+            <nav class="bottom-nav-container">
+                <a href="historia.html" class="nav-txt-btn active">História Local</a>
+                <a href="locais.html" class="nav-txt-btn">Locais de interesse</a>
+                <a href="tradicoes.html" class="nav-txt-btn">Tradições</a>
+                <a href="gastronomia.html" class="nav-txt-btn">Gastronomia</a>
+                <a href="album.html" class="nav-txt-btn">Álbum de Fotografias</a>
+                <a href="lugares.html" class="nav-txt-btn">Lugares na Freguesia</a>
+            </nav>
+        </div>
+        
+        <div style="width: 240px;" class="desktop-only-spacer"></div>
+    </header>
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <main class="content-sheet">
+        <h2 class="page-title">História Local</h2>
+        
+        <div class="history-content">
+            <p class="intro-text">
+                A história de Pombal, inserida no distrito de Leiria, é uma das mais ricas e dinâmicas da região centro de Portugal. Estrategicamente localizada entre Coimbra e Leiria, a cidade não é apenas um ponto de passagem, mas um cenário onde se cruzaram cavaleiros templários, reis medievais, invasores franceses e um dos estadistas mais marcantes da história do país.
+            </p>
+
+            <h3>A Origem Templária e a Linha de Defesa do Mondego</h3>
+            <p>
+                A fundação formal de Pombal está umbilicalmente ligada à Ordem do Templo. No século XII, durante a Reconquista Cristã, a região era uma zona de fronteira perigosa, fustigada por incursões muçulmanas.
+            </p>
+            
+            <div class="feature-block">
+                <div class="feature-text">
+                    <p>
+                        <strong>O Castelo de Gualdim Pais:</strong> Por volta de 1156, D. Gualdim Pais (Grão-Mestre dos Templários e fundador de Tomar) deu início à construção do Castelo de Pombal num monte escarpado à marcante do rio Arunca. O objetivo era criar uma cintura defensiva para proteger Coimbra (então capital do reino).
+                    </p>
+                </div>
+                <img src="gualdimpais.png" alt="D. Gualdim Pais" class="feature-image">
+            </div>
+
+            <p>
+                <strong>Inovação Militar da Terra Santa:</strong> Gualdim Pais tinha combatido nas Cruzadas e trouxe do Oriente inovações arquitectónicas para a época, como a introdução da torre de menagem centralizada e o uso do alambor (uma base inclinada nas muralhas para impedir a aproximação de catapultas e torres de assalto).
+            </p>
+            <p>
+                <strong>O Foral de 1174:</strong> A importância da povoação consolidou-se quando o próprio Gualdim Pais lhe concessou o primeiro foral em 1174, organizando a vida civil e militar do território.
+            </p>
+
+            <h3>A Origem do Nome: Do Latim às Lendas</h3>
+            <p>
+                A toponímia de Pombal divide-se entre a documentação histórica e o imaginário popular:
+            </p>
+            <p>
+                <strong>A Realidade Histórica:</strong> No foral da vila vizinha de Redinha, datado de 1159, a zona já era referida como "Terrae Palumbarii", o que em latim se liga diretamente à criação de pombas (pombais), uma actividade económica e militar comum na Idade Média (usada para alimentação e mensagens).
+            </p>
+
+            <h3>O Milagre da Paz: O Encontro de D. Dinis e D. Afonso IV (1323)</h3>
+            
+            <div class="monarchs-section">
+                <img src="dinis.png" alt="Rei D. Dinis" class="monarch-thumb dinis-left">
+                
+                <img src="afonso.jpg" alt="D. Afonso IV" class="monarch-thumb afonso-right">
+                
+                <div class="monarchs-text-container">
+                    <p>
+                        Um dos momentos políticos mais tensos e dramáticos da Idade Média portuguesa teve Pombal como palco principal. Em 1323, o reino estava à beira de uma guerra civil sangrenta entre o rei D. Dinis e o seu filho herdeiro, o príncipe D. Afonso (futuro D. Afonso IV), que acusava o pai de favorecer os seus filhos bastardos.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                <strong>A Intervenção da Rainha Santa Isabel:</strong> A rainha consorte interpôs-se entre os dois exércitos para evitar o massacre. O culminar desta reconciliação histórica aconteceu em Pombal, onde pai e filho celebraram um juramento público de paz na Igreja Matriz de São Martinho.
+            </p>
+            <p>
+                <strong>A Várzea do Bodo:</strong> Para festejar o acordo de paz, foi oferecido um gigantesco banquete à população no campo adjacente. Esse local ficou conhecido até hoje como Várzea do Bodo, dando origem às tradicionais Festas do Bodo, que ainda hoje são a maior celebração anual da cidade.
+            </p>
+
+            <h3>O Legado do Marquês de Pombal (Século XVIII)</h3>
+            
+            <div class="monarchs-section">
+                <img src="marques.png" alt="Marquês de Pombal" class="monarch-thumb marques-right">
+                
+                <div class="monarchs-text-container">
+                    <p>
+                        É impossível falar da cidade sem mencionar Sebastião José de Carvalho e Melo, o famoso Marquês de Pombal, secretário de Estado do rei D. José I. Embora tenha nascido em Lisboa, o Marquês escolheu a vila de Pombal — da qual detinha o título — para viver os seus últimos anos de vida, após ter sido afastado do poder pela rainha D. Maria I, em 1777.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                <strong>O Planeamento Urbano da "Baixa":</strong> O Marquês applied em Pombal os mesmos conceitos de simetria e urbanismo iluminista que usou na reconstrução da Baixa de Lisboa pós-terramoto de 1755. Ele mandou reestruturar a Praça Velha, ordenando a construção do Celeiro do Marquês e da Cadeia (onde hoje funciona o Museu Municipal).
+            </p>
+            <p>
+                <strong>O Último Suspiro:</strong> O Marquês faleceu na sua residência em Pombal a 8 de maio de 1782. O seu corpo esteve sepultado na Igreja de Nossa Senhora do Cardal (na cidade) durante décadas, até ser trasladado para Lisboa em 1856.
+            </p>
+
+            <h3>O Flagelo das Invasões Francesas</h3>
+            <p>
+                No início do século XIX, Pombal surgiu um dos golpes mais duros da sua história devido à sua localização estratégica na Linha do Norte. Durante a Terceira Invasão Francesa (1810-1811), as tropas do Marechal Massená, em retirada após não conseguirem ultrapassar las Linhas de Torres Vedras, vandalizaram violentamente a vila.
+            </p>
+            <p>
+                A povoação foi saqueada, a Igreja Matriz e o castelo foram incendiados, e grande parte do património histórico (incluindo o próprio túmulo do Marquês de Pombal na altura) foi profanado. A vila demorou décadas a recuperar demográfica e economicamente deste trauma.
+            </p>
+
+            <h3 id="elevacao-cidade">Da Linha do Comboio à Elevação a Cidade</h3>
+            <p>
+                A segunda metade do século XIX e o século XX trouxeram a modernização. A chegada do Caminho de Ferro (Linha do Norte) transformou Pombal num entreposto comercial e industrial crucial na região Centro, facilitando o escoamento de madeira, resina e produtos agrícolas vindos da vizinha Serra de Sicó e das matas litorais.
+            </p>
+            <p>
+                Graças a este crescimento sustentado, Pombal foi oficialmente elevada à categoria de Cidade a 16 de agosto de 1991.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // Inicializa o motor do Google Translate preparado para vários idiomas
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'pt',
+                includedLanguages: 'en,fr,es,de,it,pt',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        // Função universal para alternar entre os idiomas ao clicar
+        function mudarIdioma(codigoIdioma) {
+            const caixaCombo = document.querySelector('.goog-te-combo');
+            if (caixaCombo) {
+                caixaCombo.value = codigoIdioma;
+                caixaCombo.dispatchEvent(new Event('change'));
+            } else {
+                // Se o Google Translate ainda não carregou, espera 200ms e tenta novamente
+                setTimeout(() => mudarIdioma(codigoIdioma), 200);
+            }
+        }
+
+        async function obterTemperaturaRealPombal() {
+            const lat = "39.9159";
+            const lon = "-8.6276";
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+            try {
+                const resposta = await fetch(url);
+                if (!resposta.ok) throw new Error();
+                const dados = await resposta.json();
+                
+                if (dados && dados.current_weather) {
+                    const tempAtual = Math.round(dados.current_weather.temperature);
+                    document.getElementById('pombalWeather').innerText = `Pombal, ${tempAtual}°C`;
+                }
+            } catch (erro) {
+                console.log("Erro ao aceder ao Open-Meteo.");
+                document.getElementById('pombalWeather').innerText = "Pombal, 19°C";
+            }
+        }
+
+        obterTemperaturaRealPombal();
+    </script>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

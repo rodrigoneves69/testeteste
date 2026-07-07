@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora Pombal</title>
+
+    <link rel="icon" type="image/png" href="Picon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset Estrutural */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Efeito de deslizar suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #000000;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Imagem de Fundo (nuvens1.avif) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('nuvens1.avif');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            filter: brightness(0.9); 
+            z-index: -1;
+        }
+
+        /* HEADER CINZENTO TRANCADO (Com 280px fixos) */
+        header {
+            background-color: #d1d5db; 
+            height: 280px; 
+            position: relative; 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #9ca3af; 
+            z-index: 30;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 60px;
+        }
+
+        /* Contentor do menu de idiomas (Canto Superior Direito) */
+        .lang-menu-container {
+            position: absolute;
+            top: 48px; 
+            right: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 45;
+        }
+
+        /* Estilo de cada botão de idioma */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1a1e29;
+            text-decoration: none;
+            padding: 2px 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .lang-switcher:hover {
+            opacity: 0.7;
+        }
+
+        /* Estilo das bandeiras */
+        .lang-flag {
+            width: 22px;
+            height: 15px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15); 
+        }
+
+        /* Ocultar a barra superior nativa do Google Translate */
+        .skiptranslate, google-src-dir-element {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+
+        /* MARQUEE PRETA - FONTE TREBUCHET MS */
+        .top-marquee-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35px; 
+            background-color: #000000;
+            color: #ffffff;
+            z-index: 50;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 1rem; 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .top-marquee-bar marquee {
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        /* Estilo dos Links Sublinhados na Marquee */
+        .marquee-link {
+            color: #ffffff;
+            text-decoration: underline !important;
+            font-weight: 700;
+        }
+        
+        .marquee-link:hover {
+            color: #ffcc00; 
+        }
+
+        /* Contentor da Temperatura */
+        .logo-container {
+            position: absolute;
+            bottom: 25px; 
+            left: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 40;
+        }
+
+        /* Temperatura - FONTE OUTFIT ORIGINAL */
+        .ipma-weather-text {
+            color: #1f2937; 
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem; 
+            font-weight: 800; 
+            letter-spacing: 0.8px;
+            pointer-events: none;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Contentor Centralizado por cima dos botões */
+        .center-nav-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 45;
+            width: auto;
+            max-width: 1350px;
+        }
+
+        /* Bloco das duas Imagens Centradas */
+        .top-images-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px; 
+            margin-top: 25px; 
+            margin-bottom: 20px; 
+            width: 100%;
+            position: relative;
+        }
+
+        /* MAPA ALINHADO EM 280PX DO SÍTIO PERFEITO */
+        .mapa-home-link {
+            position: absolute;
+            bottom: 0; 
+            left: 280px; 
+            width: 93px !important;
+            height: 85px !important;
+            text-decoration: none;
+            display: block;
+        }
+
+        .img-mapa-home {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            object-fit: contain !important;
+        }
+
+        /* Tamanhos das Imagens Quadradas Simétricas */
+        .brasao-link, .camara-link {
+            display: block;
+            width: 120px !important;  
+            height: 120px !important;
+            text-decoration: none;
+        }
+
+        .img-brasao, .img-camara {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            object-fit: contain !important;
+        }
+
+        /* Barra de Navegação Azul */
+        .bottom-nav-container {
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            gap: 0; 
+            flex-wrap: nowrap; 
+            width: 100%;
+        }
+
+        /* BOTÕES AZUIS DO HEADER REFORMULADO */
+        .nav-txt-btn {
+            display: block;
+            background-color: #002699; 
+            color: #ffffff; 
+            padding: 16px 24px; 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1rem; 
+            text-transform: uppercase;
+            text-decoration: none !important; 
+            text-align: center;
+            white-space: nowrap;
+            
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+
+            text-shadow: 
+                -1.5px -1.5px 0 #000,  
+                 1.5px -1.5px 0 #000,
+                -1.5px  1.5px 0 #000,
+                 1.5px  1.5px 0 #000,
+                -1.5px  0px   0 #000,
+                 1.5px  0px   0 #000,
+                 0px   -1.5px 0 #000,
+                 0px    1.5px 0 #000;
+
+            border: 1px solid #001a66; 
+            transition: none; 
+        }
+
+        /* Destaque do botão ativo nesta página */
+        .nav-txt-btn.active {
+            background-color: #001f80;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Página Branca Corrigida */
+        .content-sheet {
+            max-width: 1350px; 
+            width: 85%;        
+            margin: 0 auto; 
+            background-color: #ffffff; 
+            flex-grow: 1; 
+            padding: 50px 60px 80px 60px; 
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.4); 
+            border-left: 1px solid rgba(0,0,0,0.08);
+            border-right: 1px solid rgba(0,0,0,0.08);
+            z-index: 10;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+        }
+
+        /* Biscoito Animado */
+        .spinning-cookie {
+            position: absolute;
+            top: 45px;
+            right: 50px;
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+            animation: rotateCookie 8s linear infinite;
+            z-index: 20;
+        }
+
+        @keyframes rotateCookie {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Título Principal */
+        .page-title {
+            align-self: flex-start; 
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: #000000; 
+            margin-bottom: 35px;
+        }
+
+        /* Contentor do Bloco de Conteúdo */
+        .gastronomia-content {
+            width: 100%;
+            max-width: 900px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Subtítulos dos Pratos/Doces */
+        .gastronomia-content h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 800;
+            font-size: 1.9rem; 
+            color: #000000; 
+            margin-top: 40px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        .gastronomia-content h3:first-of-type {
+            margin-top: 20px;
+        }
+
+        /* GALERIA DE IMAGENS LADO A LADO */
+        .images-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 950px;
+            margin-bottom: 30px; 
+        }
+
+        .gastronomia-img {
+            width: 48%; 
+            max-height: 320px;
+            object-fit: cover; 
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .gastronomia-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Estilo dos Parágrafos */
+        .gastronomia-content p {
+            width: 100%;
+            text-align: justify; 
+            line-height: 1.8; 
+            font-size: 1.2rem; 
+            color: #2d2d2d;
+            margin-bottom: 20px;
+            text-indent: 20px; 
+        }
+
+        /* Ajustes Responsivos do Header Unificado */
+        @media (max-width: 1024px) {
+            .top-marquee-bar {
+                position: relative;
+            }
+            .center-nav-wrapper {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            .bottom-nav-container {
+                background-color: #002699;
+                flex-wrap: wrap;
+            }
+            .nav-txt-btn {
+                font-size: 0.85rem;
+                padding: 10px 15px;
+                width: 50%;
+            }
+            header {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 15px;
+            }
+            .logo-container {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            .top-images-container {
+                gap: 25px;
+                margin-top: 0;
+            }
+            .mapa-home-link {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                width: 73px !important;
+                height: 65px !important;
+                order: -1; 
+            }
+            .brasao-link, .camara-link {
+                width: 90px !important;
+                height: 90px !important;
+            }
+            .content-sheet {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            .spinning-cookie {
+                top: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            .images-gallery {
+                flex-direction: column;
+                gap: 20px;
+                margin-bottom: 25px;
+            }
+            .gastronomia-img {
+                width: 100%;
+                max-height: 250px;
+            }
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-marquee-bar">
+            <marquee behavior="scroll" direction="left" scrollamount="12" onmouseover="this.stop();" onmouseout="this.start();">
+                Visite a <a href="https://www.facebook.com/freguesiadepombal/" target="_blank" class="marquee-link">pagina Facebook da Junta de Freguesia</a> e a <a href="https://www.instagram.com/municipiodepombal/" target="_blank" class="marquee-link">pagina Instagram do Municipio de Pombal</a>
+            </marquee>
+        </div>
+
+        <div class="lang-menu-container">
+            <div class="lang-switcher" onclick="mudarIdioma('pt')">
+                <img src="pt.gif" alt="Português" class="lang-flag">
+                <span>Português</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('en')">
+                <img src="en.gif" alt="English" class="lang-flag">
+                <span>English</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('fr')">
+                <img src="fr.gif" alt="Français" class="lang-flag">
+                <span>Français</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('es')">
+                <img src="es.gif" alt="Español" class="lang-flag">
+                <span>Español</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('de')">
+                <img src="de.gif" alt="Deutsch" class="lang-flag">
+                <span>Deutsch</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('it')">
+                <img src="it.gif" alt="Italiano" class="lang-flag">
+                <span>Italiano</span>
+            </div>
+        </div>
+
+        <div class="logo-container">
+            <div class="ipma-weather-text" id="pombalWeather">Pombal, --°C</div>
+        </div>
+
+        <div class="center-nav-wrapper">
+            <div class="top-images-container">
+                <a href="https://www.freguesia-pombal.pt/" target="_blank" class="brasao-link" title="Junta de Freguesia de Pombal">
+                    <img src="j673.png" alt="Brasão de Pombal" class="img-brasao">
+                </a>
+                <a href="https://www.cm-pombal.pt/" target="_blank" class="camara-link" title="Câmara Municipal de Pombal">
+                    <img src="camara344.png" alt="Câmara Municipal de Pombal" class="img-camara">
+                </a>
+
+                <a href="index.html" class="mapa-home-link" title="Voltar à Página Inicial">
+                    <img src="MAPA1.png" alt="Início" class="img-mapa-home">
+                </a>
+            </div>
+            
+            <nav class="bottom-nav-container">
+                <a href="historia.html" class="nav-txt-btn">História Local</a>
+                <a href="locais.html" class="nav-txt-btn">Locais de interesse</a>
+                <a href="tradicoes.html" class="nav-txt-btn">Tradições</a>
+                <a href="gastronomia.html" class="nav-txt-btn active">Gastronomia</a>
+                <a href="album.html" class="nav-txt-btn">Álbum de Fotografias</a>
+                <a href="lugares.html" class="nav-txt-btn">Lugares na Freguesia</a>
+            </nav>
+        </div>
+        
+        <div style="width: 240px;" class="desktop-only-spacer"></div>
+    </header>
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <main class="content-sheet">
+        <img src="biscoitao98.png" alt="Biscoito do Louriçal Animado" class="spinning-cookie">
+
+        <h2 class="page-title">Gastronomia </h2>
+        
+        <div class="gastronomia-content">
+            
+            <h3>Biscoitos do Louriçal</h3>
+
+            <div class="images-gallery">
+                <img src="lourical7.png" alt="Biscoitos do Louriçal" class="gastronomia-img">
+                <img src="lourical4.jpg" alt="Biscoitos do Louriçal tradicional" class="gastronomia-img">
+            </div>
+
+            <p>
+                Biscoitos em forma de oito, com peso e tamanho variável, feitos com masa de pão com azeite. Os ingredientes são a farinha, o azeite e fermento de padeiro. Têm cor clara, semelhante à do pão cozido em forno fraco, e esfarelam-se facilmente ao mastigar.
+            </p>
+
+            <h3>Cardalinhos</h3>
+
+            <div class="images-gallery">
+                <img src="cardalinhos.png" alt="Cardalinhos" class="gastronomia-img">
+                <img src="cardalinhos2.jfif" alt="Cardalinhos Pombal" class="gastronomia-img">
+            </div>
+
+            <p>
+                Os cardalinhos são pastéis de nata mais pequenos e altos, têm menos massa folhada e mais recheio, embora este tenha os seus segredos.
+            </p>
+            <p>
+                Confeccionados pela Pastelaria Filinata em Pombal, estes bolinhos são ideais para um lanche ou para acompanhar com um café ou um chá.
+            </p>
+
+            <h3>Queijadas da Ti Maria Rata</h3>
+
+            <div class="images-gallery">
+                <img src="queijada1.png" alt="Queijadas da Ti Maria Rata" class="gastronomia-img">
+                <img src="queijada2.jpg" alt="Queijadas tradicionais de Pombal" class="gastronomia-img">
+            </div>
+
+            <p>
+                São um produto originário dos doces de Maria Gomes Carvalheiro, conhecida por Maria Rata, que começou a ser produzido em 1998, pela pastelaria Filinata em Pombal. Feitos com uma massa fina, com farinha, leite e manteiga, cheia de recheio de doce fabricado essencialmente com queijo fresco, ovos, farinha de trigo, açúcar e manteiga. Muito macios.
+            </p>
+            <p>
+                Estas queijadas são preparadas só com produtos de origem nacional.
+            </p>
+
+            <h3>Mel da Sicó</h3>
+
+            <div class="images-gallery">
+                <img src="mel1.jpg" alt="Mel da Serra de Sicó" class="gastronomia-img">
+                <img src="mel2.jpg" alt="Produção de Mel da Sicó" class="gastronomia-img">
+            </div>
+
+            <p>
+                O Mel da Serra de Sicó é um mel multifloral 100% natural, produzido de forma artesanal a partir do néctar de urze, alecrim, rosmaninho e tomilho. Sendo Pombal parte da área geográfica certificada, este produto destaca-se pelo seu aroma suave e propriedades nutritivas.
+            </p>
+
+        </div>
+    </main>
+
+    <script>
+        async function obterTemperaturaRealPombal() {
+            const lat = "39.9159";
+            const lon = "-8.6276";
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+            try {
+                const resposta = await fetch(url);
+                if (!resposta.ok) throw new Error();
+                const dados = await resposta.json();
+                
+                if (dados && dados.current_weather) {
+                    const tempAtual = Math.round(dados.current_weather.temperature);
+                    document.getElementById('pombalWeather').innerText = `Pombal, ${tempAtual}°C`;
+                }
+            } catch (erro) {
+                console.log("Erro ao aceder ao Open-Meteo.");
+                document.getElementById('pombalWeather').innerText = "Pombal, 19°C";
+            }
+        }
+
+        obterTemperaturaRealPombal();
+    </script>
+
+    <script>
+    // Configura o motor de tradução do Google
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'pt',
+            includedLanguages: 'en,fr,es,de,it,pt',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+
+    // Executa a alteração do idioma simulando a escolha na caixa oculta do Google
+    function mudarIdioma(codigoIdioma) {
+            const caixaCombo = document.querySelector('.goog-te-combo');
+            if (caixaCombo) {
+                caixaCombo.value = codigoIdioma;
+                caixaCombo.dispatchEvent(new Event('change'));
+            } else {
+                // Se o Google Translate ainda não carregou, espera 200ms e tenta novamente
+                setTimeout(() => mudarIdioma(codigoIdioma), 200);
+            }
+        }
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

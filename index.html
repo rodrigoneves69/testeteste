@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora Pombal</title>
+
+    <link rel="icon" type="image/png" href="Picon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset Estrutural */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: #1a1e29;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('vista3.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            filter: brightness(0.9); 
+            z-index: -1;
+        }
+
+        /* Header com altura fixa trancada */
+        header {
+            background-color: #d1d5db; 
+            height: 280px; 
+            position: relative; 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #9ca3af; 
+            z-index: 30;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 60px;
+        }
+
+        /* CONTENTOR GLOBAL DOS IDIOMAS (Canto Superior Direito) */
+        .lang-menu-container {
+            position: absolute;
+            top: 48px; /* Logo abaixo da marquee */
+            right: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 45;
+        }
+
+        /* Cada botão individual de idioma (Sem fundo cinza) */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1a1e29;
+            text-decoration: none;
+            padding: 2px 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .lang-switcher:hover {
+            opacity: 0.7;
+        }
+
+        /* Bandeiras ligeiramente maiores mantendo a proporção */
+        .lang-flag {
+            width: 22px;
+            height: 15px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15); /* Pequena sombra para destacar a bandeira */
+        }
+
+        /* Esconder a barra nativa do Google Translate para manter o site limpo */
+        .skiptranslate, google-src-dir-element {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+
+        /* MARQUEE PRETA - MANTÉM TREBUCHET MS */
+        .top-marquee-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35px; 
+            background-color: #000000;
+            color: #ffffff;
+            z-index: 50;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 1rem; 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .top-marquee-bar marquee {
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        /* Estilo dos Links Sublinhados na Marquee */
+        .marquee-link {
+            color: #ffffff;
+            text-decoration: underline !important;
+            font-weight: 700;
+        }
+        
+        .marquee-link:hover {
+            color: #ffcc00; 
+        }
+
+        /* Contentor da Temperatura */
+        .logo-container {
+            position: absolute;
+            bottom: 25px; 
+            left: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 40;
+        }
+
+        /* Temperatura */
+        .ipma-weather-text {
+            color: #1f2937; 
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem; 
+            font-weight: 800; 
+            letter-spacing: 0.8px;
+            pointer-events: none;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Contentor Centralizado por cima dos botões */
+        .center-nav-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 45;
+            width: auto;
+            max-width: 1350px;
+        }
+
+        /* Bloco das duas Imagens Lado a Lado */
+        .top-images-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px; 
+            margin-top: 25px; 
+            margin-bottom: 20px; 
+            width: 100%;
+        }
+
+        /* Tamanhos das Imagens Quadradas Simétricas */
+        .brasao-link, .camara-link {
+            display: block;
+            width: 120px !important;  
+            height: 120px !important;
+            text-decoration: none;
+        }
+
+        .img-brasao, .img-camara {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            object-fit: contain !important;
+        }
+
+        /* Barra de Navegação Azul */
+        .bottom-nav-container {
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            gap: 0; 
+            flex-wrap: nowrap; 
+            width: 100%;
+        }
+
+        /* Botões */
+        .nav-txt-btn {
+            display: block;
+            background-color: #002699; 
+            color: #ffffff; 
+            padding: 16px 24px; 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1rem; 
+            text-transform: uppercase;
+            text-decoration: none !important; 
+            text-align: center;
+            white-space: nowrap;
+            
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+
+            text-shadow: 
+                -1.5px -1.5px 0 #000,  
+                 1.5px -1.5px 0 #000,
+                -1.5px  1.5px 0 #000,
+                 1.5px  1.5px 0 #000,
+                -1.5px  0px    0 #000,
+                 1.5px  0px    0 #000,
+                 0px   -1.5px 0 #000,
+                 0px    1.5px 0 #000;
+
+            border: 1px solid #001a66; 
+            transition: none; 
+        }
+
+        /* Página Amarela */
+        .content-sheet {
+            max-width: 1350px; 
+            width: 85%;        
+            margin: 0 auto;   
+            background-color: #ffcc00; 
+            min-height: 75vh; 
+            padding: 50px 60px 0px 60px; 
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.3); 
+            border-left: 1px solid rgba(0,0,0,0.05);
+            border-right: 1px solid rgba(0,0,0,0.05);
+            z-index: 10;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+        }
+
+        .left-pigeon {
+            position: absolute;
+            left: 20px;
+            top: 35%; 
+            width: 140px;
+            height: auto;
+            object-fit: contain;
+            z-index: 16;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            align-self: flex-start; 
+        }
+
+        /* Título */
+        .map-title-container {
+            margin-top: -10px;    
+            margin-bottom: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: center; 
+        }
+
+        .map-title-img {
+            max-width: 350px;     
+            width: 100%;      
+            height: auto;     
+            display: block;
+            object-fit: contain;  
+        }
+
+        .secret-date {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.75rem;
+            color: #1a1e29; 
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease, transform 0.2s ease;
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        .secret-date:hover {
+            color: #6b1b34; 
+            transform: scale(1.05);
+        }
+
+        /* Moldura do Mapa */
+        .map-wrapper {
+            position: relative;
+            padding: 12px;
+            background: #000000;          
+            border-radius: 0px;           
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            width: 100%;
+            max-width: 750px; 
+            margin-bottom: 60px; 
+        }
+
+        .map-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 0px;           
+            background: #ffffff;
+        }
+
+        .map-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        iframe {
+            width: 100%;
+            height: 650px; 
+            border: none;
+            display: block;
+        }
+
+        /* Imagens Decorativas */
+        .page-church {
+            position: absolute;
+            bottom: 0;      
+            left: 40px;    
+            height: 180px;  
+            width: auto;
+            object-fit: contain;
+            z-index: 15;
+            pointer-events: none; 
+        }
+
+        .page-statue {
+            position: absolute;
+            bottom: 0;      
+            right: 40px;    
+            height: 280px;  
+            width: auto; 
+            object-fit: contain;
+            z-index: 15;
+            pointer-events: none; 
+        }
+
+        .page-pigeon {
+            position: absolute;
+            bottom: 257px;     
+            right: 74px;       
+            width: 145px;      
+            height: auto;
+            object-fit: contain;
+            z-index: 16;       
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        /* Responsivo */
+        @media (max-width: 1024px) {
+            .top-marquee-bar {
+                position: relative;
+            }
+            .lang-menu-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+            .center-nav-wrapper {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            .bottom-nav-container {
+                background-color: #002699;
+                flex-wrap: wrap;
+            }
+            .nav-txt-btn {
+                font-size: 0.85rem;
+                padding: 10px 15px;
+                width: 50%;
+            }
+            header {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 15px;
+            }
+            .logo-container {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            .top-images-container {
+                gap: 25px;
+                margin-top: 0;
+            }
+            .brasao-link, .camara-link {
+                width: 90px !important;
+                height: 90px !important;
+            }
+            .map-title-container {
+                margin-top: 20px;
+                text-align: center;
+            }
+            .page-statue, .page-pigeon, .page-church, .left-pigeon {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-marquee-bar">
+            <marquee behavior="scroll" direction="left" scrollamount="12" onmouseover="this.stop();" onmouseout="this.start();">
+                Visite a <a href="https://www.facebook.com/freguesiadepombal/" target="_blank" class="marquee-link">pagina Facebook da Junta de Freguesia</a> e a <a href="https://www.instagram.com/municipiodepombal/" target="_blank" class="marquee-link">pagina Instagram do Municipio de Pombal</a>
+            </marquee>
+        </div>
+
+        <div class="lang-menu-container">
+            <div class="lang-switcher" onclick="mudarIdioma('pt')">
+                <img src="pt.gif" alt="Português" class="lang-flag">
+                <span>Português</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('en')">
+                <img src="en.gif" alt="English" class="lang-flag">
+                <span>English</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('fr')">
+                <img src="fr.gif" alt="Français" class="lang-flag">
+                <span>Français</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('es')">
+                <img src="es.gif" alt="Español" class="lang-flag">
+                <span>Español</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('de')">
+                <img src="de.gif" alt="Deutsch" class="lang-flag">
+                <span>Deutsch</span>
+            </div>
+            <div class="lang-switcher" onclick="mudarIdioma('it')">
+                <img src="it.gif" alt="Italiano" class="lang-flag">
+                <span>Italiano</span>
+            </div>
+        </div>
+
+        <div class="logo-container">
+            <div class="ipma-weather-text" id="pombalWeather">Pombal, --°C</div>
+        </div>
+
+        <div class="center-nav-wrapper">
+            <div class="top-images-container">
+                <a href="https://www.freguesia-pombal.pt/" target="_blank" class="brasao-link" title="Junta de Freguesia de Pombal">
+                    <img src="j673.png" alt="Brasão de Pombal" class="img-brasao">
+                </a>
+                <a href="https://www.cm-pombal.pt/" target="_blank" class="camara-link" title="Câmara Municipal de Pombal">
+                    <img src="camara344.png" alt="Câmara Municipal de Pombal" class="img-camara">
+                </a>
+            </div>
+            
+            <nav class="bottom-nav-container">
+                <a href="historia.html" class="nav-txt-btn">História Local</a>
+                <a href="locais.html" class="nav-txt-btn">Locais de interesse</a>
+                <a href="tradicoes.html" class="nav-txt-btn">Tradições</a>
+                <a href="gastronomia.html" class="nav-txt-btn">Gastronomia</a>
+                <a href="album.html" class="nav-txt-btn">Álbum de Fotografias</a>
+                <a href="lugares.html" class="nav-txt-btn">Lugares na Freguesia</a>
+            </nav>
+        </div>
+        
+        <div style="width: 240px;" class="desktop-only-spacer"></div>
+    </header>
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <main class="content-sheet">
+        <img src="pombo26.png" alt="Pombo do lado esquerdo" class="left-pigeon">
+
+        <a href="historia.html#elevacao-cidade" class="secret-date">16/08/1991</a>
+
+        <div class="map-title-container">
+            <img src="pombale3335.png" alt="Explorar Pombal" class="map-title-img">
+        </div>
+        
+        <div class="map-wrapper">
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3059.261899147573!2d-8.629168923460831!3d39.9131974861214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd223639be502b41%3A0xc3194beeb6fb6f3a!2sLargo%20do%20Cardal%2C%203100-440%20Pombal!5e0!3m2!1spt-PT!2spt!4v1717525000000!5m2!1spt-PT!2spt" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <img src="igreja2.png" alt="Igreja de Pombal" class="page-church">
+        
+        <img src="pomba12.png" alt="Pomba gigante encaixada" class="page-pigeon">
+        <img src="estatua1.png" alt="Estátua de Pombal" class="page-statue">
+    </main>
+
+    <script>
+        // Inicializa o motor do Google Translate preparado para vários idiomas
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'pt',
+                includedLanguages: 'en,fr,es,de,it,pt',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        // Função universal para alternar entre os idiomas ao clicar
+        function mudarIdioma(codigoIdioma) {
+            const caixaCombo = document.querySelector('.goog-te-combo');
+            if (caixaCombo) {
+                caixaCombo.value = codigoIdioma;
+                caixaCombo.dispatchEvent(new Event('change'));
+            } else {
+                // Se o Google Translate ainda não carregou, espera 200ms e tenta novamente
+                setTimeout(() => mudarIdioma(codigoIdioma), 200);
+            }
+        }
+
+        async function obterTemperaturaRealPombal() {
+            const lat = "39.9159";
+            const lon = "-8.6276";
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+            try {
+                const resposta = await fetch(url);
+                if (!resposta.ok) throw new Error();
+                const dados = await resposta.json();
+                
+                if (dados && dados.current_weather) {
+                    const tempAtual = Math.round(dados.current_weather.temperature);
+                    document.getElementById('pombalWeather').innerText = `Pombal, ${tempAtual}°C`;
+                }
+            } catch (erro) {
+                console.log("Erro ao aceder ao Open-Meteo.");
+                document.getElementById('pombalWeather').innerText = "Pombal, 18°C";
+            }
+        }
+
+        obterTemperaturaRealPombal();
+    </script>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
